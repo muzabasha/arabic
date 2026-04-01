@@ -111,6 +111,31 @@ export default function HomePage() {
               </div>
             </div>
           </Link>
+
+          {/* Instructor Portal */}
+          <a href="https://scholar-sparkle-web.lovable.app/" target="_blank" rel="noopener noreferrer">
+            <div className="bg-white rounded-xl sm:rounded-2xl shadow-md overflow-hidden card-hover border-2 border-[var(--color-gold)] h-full relative">
+              <div className="bg-gradient-to-r from-[var(--color-gold)] to-amber-500 p-3 sm:p-4 text-white">
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl sm:text-3xl">👨‍🏫</span>
+                  <span className="bg-white/20 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs sm:text-sm flex items-center gap-1">
+                    Instructor
+                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div className="p-4 sm:p-5">
+                <h3 className="text-base sm:text-lg font-semibold mb-1">Instructor Portal</h3>
+                <div className="flex gap-2 mb-2">
+                  <span className="arabic-text text-xs sm:text-sm text-[var(--color-arabic)]">المعلم</span>
+                  <span className="text-xs sm:text-sm text-orange-700">• शिक्षक पोर्टल</span>
+                </div>
+                <p className="text-xs sm:text-sm text-gray-600">Access the Scholar Sparkle instructor dashboard for teaching tools and resources</p>
+              </div>
+            </div>
+          </a>
         </div>
       </section>
 
