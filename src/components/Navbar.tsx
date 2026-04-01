@@ -10,6 +10,8 @@ const navLinks = [
     { href: '/words', label: 'Words', labelAr: 'الكلمات', external: false },
     { href: '/grammar', label: 'Grammar', labelAr: 'القواعد', external: false },
     { href: '/islamic', label: 'Islamic', labelAr: 'الإسلامية', external: false },
+    { href: '/prophets', label: 'Prophets', labelAr: 'الأنبياء', external: false },
+    { href: '/miracles', label: 'Miracles', labelAr: 'المعجزات', external: false },
     { href: '/conversation', label: 'Conversation', labelAr: 'المحادثة', external: false },
     { href: '/quiz', label: 'Quiz', labelAr: 'اختبار', external: false },
     { href: '/progress', label: 'Progress', labelAr: 'التقدم', external: false },

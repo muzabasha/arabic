@@ -11,7 +11,9 @@ const stages = [
   { num: 2, title: 'Word Formation', titleAr: 'تكوين الكلمات', titleHi: 'शब्द निर्माण', desc: 'Build vocabulary through root words, patterns, and meanings', icon: '📝', href: '/words', color: 'from-blue-500 to-indigo-600' },
   { num: 3, title: 'Sentence Construction', titleAr: 'بناء الجمل', titleHi: 'वाक्य निर्माण', desc: 'Learn grammar basics and form meaningful Arabic sentences', icon: '📖', href: '/grammar', color: 'from-purple-500 to-violet-600' },
   { num: 4, title: 'Islamic Content', titleAr: 'المحتوى الإسلامي', titleHi: 'इस्लामी सामग्री', desc: 'Ayatul Kursi, Surah Yaseen, Sunnah Duas with word-by-word meaning', icon: '🕌', href: '/islamic', color: 'from-amber-500 to-orange-600' },
-  { num: 5, title: 'Communication', titleAr: 'المحادثة', titleHi: 'बातचीत', desc: 'Practice basic Arabic conversation for daily use', icon: '�', href: '/conversation', color: 'from-teal-500 to-cyan-600' },
+  { num: 5, title: 'Stories of Prophets', titleAr: 'قصص الأنبياء', titleHi: 'अंबिया के क़िस्से', desc: 'Lives of 25 Prophets from Adam to Muhammad ﷺ — purpose, strengths, and trials', icon: '📜', href: '/prophets', color: 'from-indigo-500 to-purple-600' },
+  { num: 6, title: 'Miracles of Islam & Quran', titleAr: 'معجزات الإسلام', titleHi: 'इस्लाम के मोजिज़े', desc: 'Scientific, linguistic, numerical and prophetic miracles that prove the divine origin of the Quran', icon: '✨', href: '/miracles', color: 'from-rose-500 to-pink-600' },
+  { num: 7, title: 'Communication', titleAr: 'المحادثة', titleHi: 'बातचीत', desc: 'Practice basic Arabic conversation for daily use', icon: '💬', href: '/conversation', color: 'from-teal-500 to-cyan-600' },
 ];
 
 export default function HomePage() {

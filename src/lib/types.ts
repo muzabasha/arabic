@@ -106,3 +106,40 @@ export interface ConversationPhrase {
     hindi: string;
     context: string;
 }
+
+export interface ProphetStory {
+    id: number;
+    nameArabic: string;
+    nameEnglish: string;
+    nameHindi: string;
+    title: string;
+    titleHindi: string;
+    period: string;
+    purpose: string;
+    purposeHindi: string;
+    lifestyle: string;
+    lifestyleHindi: string;
+    strengths: string[];
+    strengthsHindi: string[];
+    difficulties: string[];
+    difficultiesHindi: string[];
+    keyEvents: string[];
+    keyEventsHindi: string[];
+    quranicReference: string;
+    lesson: string;
+    lessonHindi: string;
+}
+
+export interface Miracle {
+    id: number;
+    category: 'quran' | 'scientific' | 'historical' | 'linguistic' | 'prophetic' | 'numerical' | 'qayamat';
+    title: string;
+    titleHindi: string;
+    description: string;
+    descriptionHindi: string;
+    evidence: string;
+    evidenceHindi: string;
+    quranicVerse?: string;
+    quranicVerseArabic?: string;
+    reference: string;
+}
