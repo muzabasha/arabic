@@ -7,6 +7,8 @@ export interface ArabicLetter {
     nameHindi: string;
     nameEnglish: string;
     transliteration: string;
+    /** Full Arabic phrase for TTS — letter name + sound, e.g. "أَلِفْ. اَ" */
+    soundText: string;
     pronunciation: string;
     pronunciationHindi: string;
     forms: {

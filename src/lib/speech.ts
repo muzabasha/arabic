@@ -1,11 +1,58 @@
 'use client';
 
+/**
+ * Finds the best available Arabic voice from the system.
+ * Prefers voices with "ar" locale; falls back to any Arabic-tagged voice.
+ */
+function getArabicVoice(): SpeechSynthesisVoice | null {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices();
+    // Priority: ar-SA > ar-* > any voice with "Arabic" in name
+    return (
+        voices.find((v) => v.lang === 'ar-SA') ||
+        voices.find((v) => v.lang.startsWith('ar')) ||
+        voices.find((v) => v.name.toLowerCase().includes('arabic')) ||
+        null
+    );
+}
+
+function getVoiceForLang(lang: string): SpeechSynthesisVoice | null {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices();
+    return (
+        voices.find((v) => v.lang === lang) ||
+        voices.find((v) => v.lang.startsWith(lang.split('-')[0])) ||
+        null
+    );
+}
+
+/**
+ * Speak Arabic text. Uses the best available Arabic voice.
+ */
 export function speakArabic(text: string): void {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'ar-SA';
-    utterance.rate = 0.8;
+    const voice = getArabicVoice();
+    if (voice) utterance.voice = voice;
+    utterance.rate = 0.75;
+    utterance.pitch = 1;
+    window.speechSynthesis.speak(utterance);
+}
+
+/**
+ * Speak an Arabic letter with its full name and sounds.
+ * Uses extra-slow rate so each sound is clearly audible.
+ */
+export function speakArabicLetter(soundText: string): void {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(soundText);
+    utterance.lang = 'ar-SA';
+    const voice = getArabicVoice();
+    if (voice) utterance.voice = voice;
+    utterance.rate = 0.55; // Very slow for clear letter pronunciation
     utterance.pitch = 1;
     window.speechSynthesis.speak(utterance);
 }
@@ -15,6 +62,8 @@ export function speakHindi(text: string): void {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'hi-IN';
+    const voice = getVoiceForLang('hi-IN');
+    if (voice) utterance.voice = voice;
     utterance.rate = 0.9;
     window.speechSynthesis.speak(utterance);
 }
@@ -24,6 +73,8 @@ export function speakEnglish(text: string): void {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-US';
+    const voice = getVoiceForLang('en-US');
+    if (voice) utterance.voice = voice;
     utterance.rate = 0.9;
     window.speechSynthesis.speak(utterance);
 }
@@ -31,6 +82,20 @@ export function speakEnglish(text: string): void {
 export function stopSpeaking(): void {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
     window.speechSynthesis.cancel();
+}
+
+/**
+ * Ensure voices are loaded. Call once on app init.
+ * Some browsers load voices asynchronously.
+ */
+export function preloadVoices(): void {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    window.speechSynthesis.getVoices();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = () => {
+            window.speechSynthesis.getVoices();
+        };
+    }
 }
 
 // Speech recognition for pronunciation practice

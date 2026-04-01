@@ -2,6 +2,7 @@
 
 import { ArabicLetter } from '@/lib/types';
 import SpeakButton from './SpeakButton';
+import { speakArabicLetter } from '@/lib/speech';
 import { useState } from 'react';
 
 interface LetterCardProps {
@@ -18,9 +19,16 @@ export default function LetterCard({ letter }: LetterCardProps) {
                 <div className="arabic-large text-[var(--color-arabic)] leading-none mb-2">
                     {letter.letter}
                 </div>
-                <div className="flex justify-center gap-2 mb-2">
-                    <SpeakButton text={letter.letter} lang="ar" size="md" label="Arabic" />
-                </div>
+
+                {/* Primary listen button — uses soundText for correct full pronunciation */}
+                <button
+                    onClick={() => speakArabicLetter(letter.soundText)}
+                    className="bg-blue-100 hover:bg-blue-200 text-blue-800 px-4 py-2 rounded-full inline-flex items-center gap-1.5 transition-colors cursor-pointer text-sm mb-2"
+                    title="Listen to letter name and sounds"
+                >
+                    🔊 Listen to Letter
+                </button>
+
                 <h3 className="text-lg font-semibold text-gray-800">{letter.nameEnglish}</h3>
                 <p className="text-sm text-orange-700">{letter.nameHindi}</p>
                 <p className="arabic-text text-lg text-[var(--color-arabic)]">{letter.name}</p>

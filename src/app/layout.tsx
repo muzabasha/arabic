@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import VoicePreloader from "@/components/VoicePreloader";
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -35,6 +36,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/icon-192.png" />
       </head>
       <body className="font-[Inter,sans-serif] antialiased overflow-x-hidden">
+        <VoicePreloader />
         {children}
       </body>
     </html>
